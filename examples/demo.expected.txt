@@ -13,4 +13,3 @@ EXPENSE Expenses:Hosting 25.50 USD
 TOTAL USD income=125.50 expenses=25.50 net=100.00
 ASSERTIONS passed=1 failed=0
 PASS 2026-01-31 Assets:Cash expected=1100.00 actual=1100.00 difference=0.00 USD
-
