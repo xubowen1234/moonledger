@@ -67,14 +67,25 @@ fn validate_declarations(journal : Journal) -> Result[Unit, Diagnostic] {
 }
 
 ///|
-fn currency_total(transaction : Transaction, code : String) -> Int64 {
+fn currency_total(
+  transaction : Transaction,
+  code : String,
+) -> Result[Int64, Diagnostic] {
   let mut total = 0L
   for posting in transaction.postings {
     if posting.amount.currency == code {
-      total = total + posting.amount.minor
+      total = match
+        add_minor_checked(
+          total,
+          posting.amount.minor,
+          line_location(posting.source_line),
+        ) {
+        Ok(value) => value
+        Err(error) => return Err(error)
+      }
     }
   }
-  total
+  Ok(total)
 }
 
 ///|
@@ -144,7 +155,10 @@ fn validate_transaction(
     }
   }
   for code in used_currencies {
-    let total = currency_total(transaction, code)
+    let total = match currency_total(transaction, code) {
+      Ok(value) => value
+      Err(error) => return Err(error)
+    }
     if total != 0L {
       let currency = journal.currency(code).unwrap()
       return Err(

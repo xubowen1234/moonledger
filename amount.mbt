@@ -237,3 +237,27 @@ pub fn Amount::negated(self : Amount) -> Amount {
 pub fn Amount::is_zero(self : Amount) -> Bool {
   self.minor == 0L
 }
+
+///|
+/// Add minor units while enforcing MoonLedger's portable aggregate bound.
+pub fn add_minor_checked(
+  left : Int64,
+  right : Int64,
+  location : String,
+) -> Result[Int64, Diagnostic] {
+  let limit = 9000000000000000L
+  if (right > 0L && left > limit - right) ||
+    (right < 0L && left < -limit - right) {
+    Err(
+      Diagnostic::new(
+        "amount.aggregate.range",
+        location,
+        "aggregated amount exceeds the portable safety limit",
+        "-9000000000000000..9000000000000000 minor units",
+        left.to_string() + " + " + right.to_string(),
+      ),
+    )
+  } else {
+    Ok(left + right)
+  }
+}
