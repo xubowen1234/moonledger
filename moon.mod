@@ -11,3 +11,7 @@ keywords = [ "accounting", "ledger", "double-entry", "audit", "finance" ]
 preferred_target = "wasm-gc"
 
 description = "Deterministic double-entry journal validation and financial ledger analysis for MoonBit"
+
+import {
+  "moonbitlang/x@0.4.49",
+}
