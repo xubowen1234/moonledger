@@ -1,0 +1,299 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonledger/moonledger"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn add_minor_checked(Int64, Int64, String) -> Result[Int64, Diagnostic]
+
+pub fn days_in_month(Int, Int) -> Int
+
+pub fn demo_source() -> String
+
+pub fn execute(Array[String]) -> CommandResult
+
+pub let help_text : String
+
+pub fn is_leap_year(Int) -> Bool
+
+pub fn join_strings(Array[String], String) -> String
+
+pub fn line_location(Int) -> String
+
+pub fn normalize_journal(String) -> Result[String, Diagnostic]
+
+pub fn parse_journal(String) -> Result[Journal, Diagnostic]
+
+pub fn parse_quoted_tail(String, String) -> Result[String, Diagnostic]
+
+pub fn quote_text(String) -> String
+
+pub fn split_words(String) -> Array[String]
+
+pub fn validate_journal(Journal) -> Result[Unit, Diagnostic]
+
+// Errors
+
+// Types and methods
+pub(all) struct Account {
+  name : String
+  kind : AccountKind
+  currency : String
+  opened : Date?
+  closed : Date?
+} derive(Eq, @debug.Debug)
+pub fn Account::accepts_date(Self, Date) -> Bool
+pub fn Account::new(String, AccountKind, String, opened? : Date?, closed? : Date?) -> Result[Self, Diagnostic]
+
+pub(all) enum AccountKind {
+  Asset
+  Liability
+  Equity
+  Income
+  Expense
+} derive(Eq, Hash, @debug.Debug)
+pub fn AccountKind::name(Self) -> String
+pub fn AccountKind::normal_debit(Self) -> Bool
+pub fn AccountKind::parse(String) -> Result[Self, Diagnostic]
+
+pub(all) struct AccountLedger {
+  account : Account
+  start : Date
+  end : Date
+  opening_balance : Amount
+  entries : Array[LedgerEntry]
+  closing_balance : Amount
+} derive(Eq, @debug.Debug)
+pub fn AccountLedger::movement(Self) -> Amount
+pub fn AccountLedger::to_json(Self, Currency) -> String
+pub fn AccountLedger::to_text(Self, Currency) -> String
+
+pub(all) struct Amount {
+  minor : Int64
+  currency : String
+} derive(Eq, Hash, @debug.Debug)
+pub fn Amount::format(Self, Currency) -> String
+pub fn Amount::from_minor(Int64, String) -> Self
+pub fn Amount::is_zero(Self) -> Bool
+pub fn Amount::negated(Self) -> Self
+pub fn Amount::parse(String, Currency) -> Result[Self, Diagnostic]
+pub fn Amount::zero(String) -> Self
+
+pub(all) struct AssertionReport {
+  results : Array[AssertionResult]
+  passed : Int
+  failed : Int
+} derive(Eq, @debug.Debug)
+pub fn AssertionReport::accepted(Self) -> Bool
+pub fn AssertionReport::to_json(Self, Journal) -> String
+pub fn AssertionReport::to_text(Self, Journal) -> String
+
+pub(all) struct AssertionResult {
+  assertion : BalanceAssertion
+  actual : Amount
+  passed : Bool
+  difference : Amount
+} derive(Eq, @debug.Debug)
+
+pub(all) struct BalanceAssertion {
+  date : Date
+  account : String
+  expected : Amount
+  source_line : Int
+} derive(Eq, @debug.Debug)
+
+pub(all) struct CommandResult {
+  exit_code : Int
+  output : String
+} derive(Eq, @debug.Debug)
+
+pub(all) struct Currency {
+  code : String
+  precision : Int
+} derive(Eq, Hash, @debug.Debug)
+pub fn Currency::make(String, Int) -> Result[Self, Diagnostic]
+
+pub(all) struct Date {
+  year : Int
+  month : Int
+  day : Int
+} derive(Eq, Hash, @debug.Debug)
+pub fn Date::compare(Self, Self) -> Int
+pub fn Date::in_closed_range(Self, Self, Self) -> Bool
+pub fn Date::is_after(Self, Self) -> Bool
+pub fn Date::is_before(Self, Self) -> Bool
+pub fn Date::make(Int, Int, Int) -> Result[Self, Diagnostic]
+pub fn Date::parse(String) -> Result[Self, Diagnostic]
+pub fn Date::to_iso(Self) -> String
+
+pub(all) struct Diagnostic {
+  code : String
+  location : String
+  message : String
+  expected : String
+  actual : String
+} derive(Eq, @debug.Debug)
+pub fn Diagnostic::new(String, String, String, String, String) -> Self
+pub fn Diagnostic::to_text(Self) -> String
+pub fn Diagnostic::with_location(Self, String) -> Self
+
+pub(all) struct HierarchyReport {
+  date : Date
+  rows : Array[HierarchyRow]
+} derive(Eq, @debug.Debug)
+pub fn HierarchyReport::to_text(Self, Journal) -> String
+
+pub(all) struct HierarchyRow {
+  path : String
+  depth : Int
+  currency : String
+  direct_balance : Int64
+  rolled_balance : Int64
+  declared : Bool
+} derive(Eq, @debug.Debug)
+
+pub(all) struct Journal {
+  currencies : Array[Currency]
+  accounts : Array[Account]
+  transactions : Array[Transaction]
+  assertions : Array[BalanceAssertion]
+} derive(Eq, @debug.Debug)
+pub fn Journal::account(Self, String) -> Account?
+pub fn Journal::account_ledger(Self, String, Date, Date) -> Result[AccountLedger, Diagnostic]
+pub fn Journal::balance_at(Self, String, Date) -> Result[Amount, Diagnostic]
+pub fn Journal::canonical(Self) -> String
+pub fn Journal::check_assertions(Self) -> Result[AssertionReport, Diagnostic]
+pub fn Journal::currency(Self, String) -> Currency?
+pub fn Journal::empty() -> Self
+pub fn Journal::hierarchy_report(Self, Date) -> Result[HierarchyReport, Diagnostic]
+pub fn Journal::period_report(Self, Date, Date) -> Result[PeriodReport, Diagnostic]
+pub fn Journal::position_report(Self, Date) -> Result[PositionReport, Diagnostic]
+pub fn Journal::stats(Self) -> JournalStats
+pub fn Journal::transaction(Self, String) -> Transaction?
+pub fn Journal::transactions_by_payee(Self, String) -> Array[Transaction]
+pub fn Journal::transactions_with_tag(Self, String) -> Array[Transaction]
+pub fn Journal::trial_balance(Self, Date) -> Result[TrialBalance, Diagnostic]
+
+pub(all) struct JournalStats {
+  currencies : Int
+  accounts : Int
+  transactions : Int
+  postings : Int
+  assertions : Int
+  first_date : Date?
+  last_date : Date?
+  tags : Array[TagUsage]
+} derive(Eq, @debug.Debug)
+pub fn JournalStats::to_json(Self) -> String
+pub fn JournalStats::to_text(Self) -> String
+
+pub(all) struct LedgerEntry {
+  transaction_id : String
+  date : Date
+  payee : String
+  account : String
+  amount : Amount
+  note : String
+  tags : Array[String]
+  running_balance : Amount
+} derive(Eq, @debug.Debug)
+pub fn LedgerEntry::to_text(Self, Currency) -> String
+
+pub(all) struct PeriodAccountRow {
+  account : String
+  kind : AccountKind
+  currency : String
+  movement : Int64
+  displayed_amount : Int64
+} derive(Eq, @debug.Debug)
+
+pub(all) struct PeriodCurrencyTotal {
+  currency : String
+  income : Int64
+  expenses : Int64
+  net_income : Int64
+} derive(Eq, @debug.Debug)
+
+pub(all) struct PeriodReport {
+  start : Date
+  end : Date
+  rows : Array[PeriodAccountRow]
+  totals : Array[PeriodCurrencyTotal]
+} derive(Eq, @debug.Debug)
+pub fn PeriodReport::to_json(Self, Journal) -> String
+pub fn PeriodReport::to_text(Self, Journal) -> String
+
+pub(all) struct PositionCurrencyTotal {
+  currency : String
+  assets : Int64
+  liabilities : Int64
+  equity : Int64
+  income : Int64
+  expenses : Int64
+  current_earnings : Int64
+  right_side : Int64
+  difference : Int64
+} derive(Eq, @debug.Debug)
+
+pub(all) struct PositionReport {
+  date : Date
+  totals : Array[PositionCurrencyTotal]
+  balanced : Bool
+} derive(Eq, @debug.Debug)
+pub fn PositionReport::to_json(Self, Journal) -> String
+pub fn PositionReport::to_text(Self, Journal) -> String
+
+pub(all) struct Posting {
+  account : String
+  amount : Amount
+  note : String
+  source_line : Int
+} derive(Eq, @debug.Debug)
+pub fn Posting::new(String, Amount, note? : String, source_line? : Int) -> Self
+
+pub(all) struct TagUsage {
+  tag : String
+  transactions : Int
+  postings : Int
+} derive(Eq, @debug.Debug)
+
+pub(all) struct Transaction {
+  id : String
+  date : Date
+  payee : String
+  postings : Array[Posting]
+  tags : Array[String]
+  source_line : Int
+} derive(Eq, @debug.Debug)
+pub fn Transaction::new(String, Date, String, Array[Posting], tags? : Array[String], source_line? : Int) -> Result[Self, Diagnostic]
+
+pub(all) struct TrialBalance {
+  date : Date
+  rows : Array[TrialBalanceRow]
+  totals : Array[TrialCurrencyTotal]
+  balanced : Bool
+} derive(Eq, @debug.Debug)
+pub fn TrialBalance::to_json(Self, Journal) -> String
+pub fn TrialBalance::to_text(Self, Journal) -> String
+
+pub(all) struct TrialBalanceRow {
+  account : String
+  kind : AccountKind
+  currency : String
+  signed_balance : Int64
+  debit : Int64
+  credit : Int64
+} derive(Eq, @debug.Debug)
+
+pub(all) struct TrialCurrencyTotal {
+  currency : String
+  debits : Int64
+  credits : Int64
+} derive(Eq, @debug.Debug)
+
+// Type aliases
+
+// Traits
+

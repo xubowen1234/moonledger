@@ -1,0 +1,27 @@
+# Currency precision is declared before amounts are parsed.
+currency USD 2
+
+account Assets:Cash asset USD open=2026-01-01
+account Equity:Opening equity USD
+account Income:Sales income USD
+account Expenses:Hosting expense USD
+
+tx open-001 2026-01-01 "Opening capital"
+  post Assets:Cash 1000.00 USD "bank deposit"
+  post Equity:Opening -1000.00 USD
+  tag opening
+end
+
+tx sale-001 2026-01-12 "First sale"
+  post Assets:Cash 125.50 USD
+  post Income:Sales -125.50 USD
+  tag revenue
+end
+
+tx host-001 2026-01-20 "Hosting"
+  post Expenses:Hosting 25.50 USD
+  post Assets:Cash -25.50 USD
+end
+
+assert 2026-01-31 Assets:Cash 1100.00 USD
+

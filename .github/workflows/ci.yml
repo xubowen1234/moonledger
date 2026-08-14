@@ -1,0 +1,68 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  portable:
+    name: Portable checks, tests, and CLI
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Install MoonBit
+        run: |
+          curl -fsSL https://cli.moonbitlang.com/install/unix.sh | bash
+          echo "$HOME/.moon/bin" >> "$GITHUB_PATH"
+      - name: Resolve dependencies
+        run: moon update
+      - name: Format and strict checks
+        run: |
+          moon fmt --check
+          moon check --target wasm-gc --deny-warn
+          moon check --target wasm --deny-warn
+          moon check --target js --deny-warn
+      - name: Portable tests
+        run: |
+          moon test --target wasm-gc
+          moon test --target wasm
+          moon test --target js
+      - name: Exercise JavaScript CLI
+        shell: bash
+        run: |
+          moon run cmd/main --target js -- demo | tee demo.txt
+          diff -u examples/demo.expected.txt demo.txt
+          valid='currency USD 2\naccount Assets:Cash asset USD\naccount Equity:Open equity USD\ntx t1 2026-01-01 \"Open\"\npost Assets:Cash 10.00 USD\npost Equity:Open -10.00 USD\nend'
+          moon run cmd/main --target js -- validate --journal "$valid" | tee validate.txt
+          diff -u examples/validate.expected.txt validate.txt
+          invalid='currency USD 2\naccount Assets:Cash asset USD\naccount Equity:Open equity USD\ntx t1 2026-01-01 \"Open\"\npost Assets:Cash 10.00 USD\npost Equity:Open -9.00 USD\nend'
+          set +e
+          moon run cmd/main --target js -- validate --journal "$invalid" > unbalanced.txt
+          status=$?
+          set -e
+          test "$status" = "2"
+          diff -u examples/unbalanced.expected.txt unbalanced.txt
+
+  native:
+    name: Native checks, tests, and CLI
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Install MoonBit
+        run: |
+          curl -fsSL https://cli.moonbitlang.com/install/unix.sh | bash
+          echo "$HOME/.moon/bin" >> "$GITHUB_PATH"
+      - name: Resolve dependencies
+        run: moon update
+      - name: Native verification
+        run: |
+          moon check --target native --deny-warn
+          moon test --target native
+          moon build cmd/main --target native --release
+          moon run cmd/main --target native -- demo | tee demo-native.txt
+          diff -u examples/demo.expected.txt demo-native.txt
+

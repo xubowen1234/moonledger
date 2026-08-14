@@ -1,0 +1,9 @@
+currency USD 2
+account Assets:Cash asset USD
+account Equity:Opening equity USD
+
+tx bad-001 2026-01-01 "Unbalanced example"
+  post Assets:Cash 10.00 USD
+  post Equity:Opening -9.00 USD
+end
+
