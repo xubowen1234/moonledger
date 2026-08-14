@@ -1,0 +1,5 @@
+/_build/
+.mooncakes/
+*.tmp
+*.log
+local-audit.md
