@@ -12,7 +12,7 @@ preferred_target = "wasm-gc"
 
 description = "Deterministic double-entry journal validation and financial ledger analysis for MoonBit"
 
-repository = "https://github.com/chenliyi-cly/moonledger"
+repository = "https://github.com/xubowen1234/moonledger"
 
 import {
   "moonbitlang/x@0.4.49",
