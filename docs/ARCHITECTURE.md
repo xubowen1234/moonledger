@@ -3,7 +3,9 @@
 MoonLedger is a pure deterministic core with a thin command adapter.
 
 ```text
-journal text
+UTF-8 file or escaped command text
+  -> process-level input adapter
+  -> journal text
   -> lexical line parser
   -> typed currency/account/transaction model
   -> static invariant validation
@@ -26,7 +28,9 @@ journal text
 - `assertion.mbt` evaluates reconciliation assertions.
 - `stats.mbt`, `json.mbt`, and `command.mbt` expose inspection and integration
   formats.
-- `cmd/main` is the only process-level adapter.
+- `cmd/main` is the only process-level adapter. It reads UTF-8 files, converts
+  their contents losslessly into the core command representation, and maps I/O
+  failures to stable CLI diagnostics.
 
 ## Invariants
 
@@ -42,8 +46,9 @@ allowing target-specific overflow.
 ## Determinism
 
 No report reads the clock, environment, filesystem, locale, network, or random
-state. Journal order is preserved. Currency and account order follows declarations;
-transaction and posting order follows source. JSON keys and text spacing are fixed.
+state. Only the executable adapter reads a user-selected journal file. Journal
+order is preserved. Currency and account order follows declarations; transaction
+and posting order follows source. JSON keys and text spacing are fixed.
 
 ## Complexity
 
@@ -55,7 +60,8 @@ quadratic in declared accounts and transactions. Safety limits cap currencies at
 
 ## Trust Boundary
 
-Journal input is untrusted. Parsing enforces size, syntax, numeric, and structural
-limits before report generation. The library performs no I/O, executes no embedded
-content, and does not treat payees, notes, or tags as commands.
-
+Journal input and file paths are untrusted. The executable reports file failures
+without exposing platform-specific internals. Parsing enforces size, syntax,
+numeric, and structural limits before report generation. The library performs no
+I/O, executes no embedded content, and does not treat payees, notes, or tags as
+commands.

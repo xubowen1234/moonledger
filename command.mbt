@@ -21,25 +21,25 @@ fn command_invalid(output : String) -> CommandResult {
 
 ///|
 pub let help_text =
-  #|MoonLedger 0.1.0
+  #|MoonLedger 0.2.0
   #|Deterministic double-entry journal validation and financial analysis.
   #|
   #|USAGE:
-  #|  moonledger validate   --journal TEXT
-  #|  moonledger normalize  --journal TEXT
-  #|  moonledger balance    --journal TEXT --account NAME --date YYYY-MM-DD
-  #|  moonledger ledger     --journal TEXT --account NAME --start DATE --end DATE
-  #|  moonledger trial      --journal TEXT --date YYYY-MM-DD
-  #|  moonledger period     --journal TEXT --start DATE --end DATE
-  #|  moonledger position   --journal TEXT --date YYYY-MM-DD
-  #|  moonledger hierarchy  --journal TEXT --date YYYY-MM-DD
-  #|  moonledger assertions --journal TEXT
-  #|  moonledger stats      --journal TEXT
-  #|  moonledger tag        --journal TEXT --tag NAME
-  #|  moonledger payee      --journal TEXT --contains TEXT
+  #|  moonledger validate   INPUT
+  #|  moonledger normalize  INPUT
+  #|  moonledger balance    INPUT --account NAME --date YYYY-MM-DD
+  #|  moonledger ledger     INPUT --account NAME --start DATE --end DATE
+  #|  moonledger trial      INPUT --date YYYY-MM-DD
+  #|  moonledger period     INPUT --start DATE --end DATE
+  #|  moonledger position   INPUT --date YYYY-MM-DD
+  #|  moonledger hierarchy  INPUT --date YYYY-MM-DD
+  #|  moonledger assertions INPUT
+  #|  moonledger stats      INPUT
+  #|  moonledger tag        INPUT --tag NAME
+  #|  moonledger payee      INPUT --contains TEXT
   #|  moonledger demo
   #|
-  #|TEXT INPUT: encode newlines as \n, tabs as \t, and backslashes as \\.
+  #|INPUT: --file PATH, or --journal TEXT with newlines encoded as \n.
   #|AMOUNTS: exact fixed point; positive is debit and negative is credit.
   #|EXIT CODES: 0 success, 1 failed assertion/report invariant, 2 invalid input.
 

@@ -11,6 +11,8 @@
   income/expense period summaries, and balance assertions.
 - Stable diagnostics with source line and machine-readable codes.
 - Library APIs and a CLI runnable on portable MoonBit targets.
+- UTF-8 journal file input with deterministic diagnostics, plus escaped inline
+  journal input for embedding and automation.
 
 ## Partial
 
@@ -36,7 +38,8 @@
 3. Query historical account balances and ordered activity.
 4. Generate a trial balance whose debit and credit totals agree per currency.
 5. Generate a bounded income/expense report and verify explicit balance assertions.
-6. Run positive and negative CLI examples on JavaScript and native targets.
+6. Read a committed journal file and run positive and negative CLI examples on
+   JavaScript and native targets.
 
 ## License and Inputs
 

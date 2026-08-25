@@ -46,6 +46,8 @@ jobs:
           set -e
           test "$status" = "2"
           diff -u examples/unbalanced.expected.txt unbalanced.txt
+          moon run cmd/main --target js -- validate --file examples/shop.ledger | tee validate-file.txt
+          diff -u examples/shop.validate.expected.txt validate-file.txt
 
   native:
     name: Native checks, tests, and CLI
@@ -65,4 +67,5 @@ jobs:
           moon build cmd/main --target native --release
           moon run cmd/main --target native -- demo | tee demo-native.txt
           diff -u examples/demo.expected.txt demo-native.txt
-
+          moon run cmd/main --target native -- validate --file examples/shop.ledger | tee validate-file-native.txt
+          diff -u examples/shop.validate.expected.txt validate-file-native.txt

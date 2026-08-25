@@ -1,6 +1,7 @@
 import {
   "moonledger/moonledger" @lib,
   "moonbitlang/core/env",
+  "moonbitlang/x/fs",
   "moonbitlang/x/sys",
 }
 

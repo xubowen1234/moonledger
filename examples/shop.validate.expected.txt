@@ -1,0 +1,1 @@
+VALID currencies=1 accounts=4 transactions=3 postings=6 assertions=1

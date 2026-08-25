@@ -26,7 +26,7 @@ must sum to zero independently in every currency it uses.
 
 ## Status
 
-Version `0.1.0` supports the MoonBit `wasm-gc`, `wasm`, JavaScript, and native
+Version `0.2.0` supports the MoonBit `wasm-gc`, `wasm`, JavaScript, and native
 check targets. Portable tests run on `wasm-gc`, `wasm`, and JavaScript. Native
 tests and CLI flows run in CI on Ubuntu, where a C compiler is available.
 
@@ -49,7 +49,8 @@ moon run cmd/main --target js -- demo
 
 The demonstration executes real parsing, validation, trial-balance, period-report,
 and assertion behavior. Its complete expected output is committed at
-`examples/demo.expected.txt`.
+`examples/demo.expected.txt`; file validation output is committed at
+`examples/shop.validate.expected.txt`.
 
 ## Journal Format
 
@@ -76,24 +77,26 @@ for the complete grammar, limits, and diagnostics.
 
 ## CLI
 
-The portable CLI accepts journal text through `--journal`. Encode newlines as
-`\n`, tabs as `\t`, and backslashes as `\\`. This keeps the command surface
-consistent across JavaScript and native targets.
+The CLI reads a UTF-8 journal directly from disk with `--file PATH`. For embedded
+or generated input, `--journal TEXT` remains available; encode newlines as `\n`,
+tabs as `\t`, and backslashes as `\\`. The two input forms are mutually exclusive.
 
 ```text
-moonledger validate   --journal TEXT
-moonledger normalize  --journal TEXT
-moonledger balance    --journal TEXT --account NAME --date YYYY-MM-DD
-moonledger ledger     --journal TEXT --account NAME --start DATE --end DATE
-moonledger trial      --journal TEXT --date YYYY-MM-DD [--json]
-moonledger period     --journal TEXT --start DATE --end DATE [--json]
-moonledger position   --journal TEXT --date YYYY-MM-DD [--json]
-moonledger hierarchy  --journal TEXT --date YYYY-MM-DD
-moonledger assertions --journal TEXT [--json]
-moonledger stats      --journal TEXT [--json]
-moonledger tag        --journal TEXT --tag NAME
-moonledger payee      --journal TEXT --contains TEXT
+moonledger validate   INPUT
+moonledger normalize  INPUT
+moonledger balance    INPUT --account NAME --date YYYY-MM-DD
+moonledger ledger     INPUT --account NAME --start DATE --end DATE
+moonledger trial      INPUT --date YYYY-MM-DD [--json]
+moonledger period     INPUT --start DATE --end DATE [--json]
+moonledger position   INPUT --date YYYY-MM-DD [--json]
+moonledger hierarchy  INPUT --date YYYY-MM-DD
+moonledger assertions INPUT [--json]
+moonledger stats      INPUT [--json]
+moonledger tag        INPUT --tag NAME
+moonledger payee      INPUT --contains TEXT
 moonledger demo
+
+INPUT := --file PATH | --journal TEXT
 ```
 
 Exit codes are stable:
@@ -102,7 +105,15 @@ Exit codes are stable:
 - `1`: an assertion or report invariant failed;
 - `2`: invalid input, option, date, or query.
 
-PowerShell example using the committed sample:
+Direct file examples using the committed sample:
+
+```bash
+moon run cmd/main --target js -- validate --file examples/shop.ledger
+moon run cmd/main --target js -- trial --file examples/shop.ledger --date 2026-01-31
+moon run cmd/main --target js -- assertions --file examples/shop.ledger --json
+```
+
+PowerShell example for generated text input:
 
 ```powershell
 $journal = (Get-Content -Raw examples/shop.ledger).Replace('\', '\\').Replace('"', '\"').Replace("`r`n", '\n').Replace("`n", '\n')

@@ -1,4 +1,4 @@
-# MoonLedger 0.1 Journal Format
+# MoonLedger 0.2 Journal Format
 
 ## Lexical Rules
 
@@ -77,4 +77,3 @@ Transactions may contain several currencies only when each currency's postings
 balance to zero independently. There is no exchange-rate model, valuation date, or
 automatic gain/loss posting. A user records both sides of an external exchange as
 explicit balanced postings.
-

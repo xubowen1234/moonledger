@@ -6,6 +6,15 @@ All notable changes are documented here. The project follows Semantic Versioning
 
 - No unreleased changes.
 
+## [0.2.0] - 2026-08-25
+
+### Added
+
+- Direct UTF-8 journal file input through `--file PATH` on the CLI.
+- Stable diagnostics for conflicting, duplicate, missing, and unreadable file
+  input options.
+- Cross-target command tests and CI acceptance flows for file input.
+
 ## [0.1.0] - 2026-08-14
 
 ### Added
@@ -20,4 +29,3 @@ All notable changes are documented here. The project follows Semantic Versioning
 - Text and JSON reports plus a portable CLI with stable exit codes.
 - Twenty-six focused tests, runnable positive and negative examples, generated
   interfaces, multi-target CI, and project documentation.
-

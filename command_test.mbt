@@ -63,7 +63,7 @@ test "CLI demo and help are deterministic" {
   assert_eq(demo.exit_code, 0)
   assert_true(demo.output.has_prefix("STATS currencies=1"))
   assert_true(demo.output.contains("ASSERTIONS passed=1 failed=0"))
-  assert_true(execute([]).output.contains("MoonLedger 0.1.0"))
+  assert_true(execute([]).output.contains("MoonLedger 0.2.0"))
 }
 
 ///|
