@@ -45,7 +45,7 @@ pub let help_text =
 
 ///|
 fn decode_cli_text(value : String) -> Result[String, CommandResult] {
-  let output = StringBuilder::new()
+  let output = StringBuilder()
   let mut escaping = false
   for char in value {
     if escaping {
@@ -401,7 +401,7 @@ fn transaction_list_text(
   label : String,
   transactions : Array[Transaction],
 ) -> String {
-  let output = StringBuilder::new()
+  let output = StringBuilder()
   output.write_string(label + " count=" + transactions.length().to_string())
   for transaction in transactions {
     output.write_string(

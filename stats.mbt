@@ -74,7 +74,7 @@ pub fn JournalStats::to_text(self : JournalStats) -> String {
     (Some(first), Some(last)) => first.to_iso() + ".." + last.to_iso()
     _ => "none"
   }
-  let output = StringBuilder::new()
+  let output = StringBuilder()
   output.write_string(
     "STATS currencies=" +
     self.currencies.to_string() +

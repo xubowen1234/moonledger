@@ -1,6 +1,6 @@
 ///|
 fn account_option_text(account : Account) -> String {
-  let output = StringBuilder::new()
+  let output = StringBuilder()
   match account.opened {
     Some(date) => output.write_string(" open=" + date.to_iso())
     None => ()
@@ -15,7 +15,7 @@ fn account_option_text(account : Account) -> String {
 ///|
 /// Render a validated journal using stable spacing, dates, amounts, and quoting.
 pub fn Journal::canonical(self : Journal) -> String {
-  let output = StringBuilder::new()
+  let output = StringBuilder()
   for currency in self.currencies {
     output.write_string(
       "currency " + currency.code + " " + currency.precision.to_string() + "\n",

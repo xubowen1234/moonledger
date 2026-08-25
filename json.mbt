@@ -1,6 +1,6 @@
 ///|
 fn json_escape(value : String) -> String {
-  let output = StringBuilder::new()
+  let output = StringBuilder()
   for char in value {
     match char {
       '"' => output.write_string("\\\"")
@@ -41,7 +41,7 @@ pub fn AccountLedger::to_json(
   self : AccountLedger,
   currency : Currency,
 ) -> String {
-  let output = StringBuilder::new()
+  let output = StringBuilder()
   output.write_string(
     "{\"account\":" +
     json_quote(self.account.name) +
@@ -83,7 +83,7 @@ pub fn AccountLedger::to_json(
 
 ///|
 pub fn TrialBalance::to_json(self : TrialBalance, journal : Journal) -> String {
-  let output = StringBuilder::new()
+  let output = StringBuilder()
   output.write_string(
     "{\"date\":" +
     json_quote(self.date.to_iso()) +
@@ -136,7 +136,7 @@ pub fn TrialBalance::to_json(self : TrialBalance, journal : Journal) -> String {
 
 ///|
 pub fn PeriodReport::to_json(self : PeriodReport, journal : Journal) -> String {
-  let output = StringBuilder::new()
+  let output = StringBuilder()
   output.write_string(
     "{\"start\":" +
     json_quote(self.start.to_iso()) +
@@ -196,7 +196,7 @@ pub fn PositionReport::to_json(
   self : PositionReport,
   journal : Journal,
 ) -> String {
-  let output = StringBuilder::new()
+  let output = StringBuilder()
   output.write_string(
     "{\"date\":" +
     json_quote(self.date.to_iso()) +
@@ -246,7 +246,7 @@ pub fn AssertionReport::to_json(
   self : AssertionReport,
   journal : Journal,
 ) -> String {
-  let output = StringBuilder::new()
+  let output = StringBuilder()
   output.write_string(
     "{\"accepted\":" +
     json_bool(self.accepted()) +
@@ -285,7 +285,7 @@ pub fn AssertionReport::to_json(
 
 ///|
 pub fn JournalStats::to_json(self : JournalStats) -> String {
-  let output = StringBuilder::new()
+  let output = StringBuilder()
   output.write_string(
     "{\"currencies\":" +
     self.currencies.to_string() +

@@ -14,6 +14,7 @@ All notable changes are documented here. The project follows Semantic Versioning
 - Stable diagnostics for conflicting, duplicate, missing, and unreadable file
   input options.
 - Cross-target command tests and CI acceptance flows for file input.
+- Compatibility with the current MoonBit `StringBuilder` constructor API.
 
 ## [0.1.0] - 2026-08-14
 

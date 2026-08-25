@@ -199,7 +199,7 @@ pub fn AccountLedger::to_text(
   self : AccountLedger,
   currency : Currency,
 ) -> String {
-  let output = StringBuilder::new()
+  let output = StringBuilder()
   output.write_string(
     "ACCOUNT " +
     self.account.name +

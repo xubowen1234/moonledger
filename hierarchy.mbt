@@ -159,7 +159,7 @@ pub fn HierarchyReport::to_text(
   self : HierarchyReport,
   journal : Journal,
 ) -> String {
-  let output = StringBuilder::new()
+  let output = StringBuilder()
   output.write_string("HIERARCHY date=" + self.date.to_iso())
   for row in self.rows {
     let currency = journal.currency(row.currency).unwrap()

@@ -147,7 +147,7 @@ pub fn Journal::period_report(
 
 ///|
 pub fn PeriodReport::to_text(self : PeriodReport, journal : Journal) -> String {
-  let output = StringBuilder::new()
+  let output = StringBuilder()
   output.write_string(
     "PERIOD " + self.start.to_iso() + ".." + self.end.to_iso(),
   )

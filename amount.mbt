@@ -200,7 +200,7 @@ pub fn Amount::parse(
 
 ///|
 fn pad_fraction(value : String, precision : Int) -> String {
-  let output = StringBuilder::new()
+  let output = StringBuilder()
   let mut index = value.length()
   while index < precision {
     output.write_char('0')

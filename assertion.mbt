@@ -60,7 +60,7 @@ pub fn AssertionReport::to_text(
   self : AssertionReport,
   journal : Journal,
 ) -> String {
-  let output = StringBuilder::new()
+  let output = StringBuilder()
   output.write_string(
     "ASSERTIONS passed=" +
     self.passed.to_string() +

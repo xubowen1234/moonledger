@@ -25,7 +25,7 @@ fn invalid_result(message : String) -> @lib.CommandResult {
 
 ///|
 fn encode_journal_text(source : String) -> String {
-  let output = StringBuilder::new()
+  let output = StringBuilder()
   for char in source {
     match char {
       '\\' => output.write_string("\\\\")

@@ -92,7 +92,7 @@ pub fn Journal::trial_balance(
 
 ///|
 pub fn TrialBalance::to_text(self : TrialBalance, journal : Journal) -> String {
-  let output = StringBuilder::new()
+  let output = StringBuilder()
   output.write_string(
     "TRIAL-BALANCE date=" +
     self.date.to_iso() +

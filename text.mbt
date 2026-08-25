@@ -49,7 +49,7 @@ pub fn split_words(value : String) -> Array[String] {
 
 ///|
 pub fn join_strings(values : Array[String], separator : String) -> String {
-  let output = StringBuilder::new()
+  let output = StringBuilder()
   for index, value in values {
     if index > 0 {
       output.write_string(separator)
@@ -61,7 +61,7 @@ pub fn join_strings(values : Array[String], separator : String) -> String {
 
 ///|
 pub fn quote_text(value : String) -> String {
-  let output = StringBuilder::new()
+  let output = StringBuilder()
   output.write_char('"')
   for char in value {
     match char {
@@ -91,7 +91,7 @@ pub fn parse_quoted_tail(
       ),
     )
   }
-  let output = StringBuilder::new()
+  let output = StringBuilder()
   let mut escaping = false
   let chars : Array[Char] = value[1:value.length() - 1].to_owned().to_array()
   for char in chars {

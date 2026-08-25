@@ -133,7 +133,7 @@ pub fn PositionReport::to_text(
   self : PositionReport,
   journal : Journal,
 ) -> String {
-  let output = StringBuilder::new()
+  let output = StringBuilder()
   output.write_string(
     "POSITION date=" +
     self.date.to_iso() +
